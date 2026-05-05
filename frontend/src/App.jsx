@@ -100,32 +100,77 @@ function App() {
   }
 
   return (
-    <div className="container flex">
-      <div className="inputIssueform w-[80%]">
-        <p>connect account : {acc}</p>
-        <div className="card flex flex-col w-[25%] p-2 bg-[#f2ead5] rounded m-2">
-          <h1 className='text-lg font-bold'>Issue Certificate</h1>
+  <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
+    
+    {/* Header */}
+    <h1 className="text-3xl font-bold mb-4">Certificate DApp</h1>
+    <p className="mb-6 text-gray-600">
+      Connected Account: <span className="font-mono">{acc || "Not connected"}</span>
+    </p>
 
-          <label htmlFor="name">User Name</label>
-          <input type="text" placeholder='Name' id='name' onChange={handleChange} />
+    {/* Main Container */}
+    <div className="flex gap-6 w-full max-w-6xl">
 
-          <label htmlFor="coursename">Course Name</label>
-          <input type="text" placeholder='Course Name' id='coursename' onChange={handleChange} />
+      {/* Left Section */}
+      <div className="flex-1 bg-white shadow-lg rounded-xl p-6">
 
-          <label htmlFor="grade">Grade</label>
-          <input type="text" id="grade" placeholder='Grade' onChange={handleChange} />
+        <h2 className="text-xl font-semibold mb-4">Issue Certificate</h2>
 
-          <label htmlFor="date">Date</label>
-          <input type="date" id="date" onChange={handleChange} />
+        <div className="flex flex-col gap-3">
 
-          <button className='bg-blue-200 p-3 rounded mt-2' onClick={issueCertificate}>
+          <input
+            type="text"
+            placeholder="User Name"
+            id="name"
+            onChange={handleChange}
+            className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <input
+            type="text"
+            placeholder="Course Name"
+            id="coursename"
+            onChange={handleChange}
+            className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <input
+            type="text"
+            placeholder="Grade"
+            id="grade"
+            onChange={handleChange}
+            className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <input
+            type="date"
+            id="date"
+            onChange={handleChange}
+            className="border p-2 rounded"
+          />
+
+          <button
+            onClick={issueCertificate}
+            className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600 transition"
+          >
             Issue Certificate
           </button>
-          <button onClick={getCertificate}>get certificate</button>
+
+          <button
+            onClick={getCertificate}
+            className="bg-gray-200 p-2 rounded hover:bg-gray-300 transition"
+          >
+            Fetch Certificates
+          </button>
         </div>
-        <div>
+
+        {/* Certificate List */}
+        <div className="mt-6 grid gap-4">
           {certificates.map((item, index) => (
-            <div key={index} className="border p-2 m-2">
+            <div
+              key={index}
+              className="border rounded-lg p-4 shadow-sm bg-gray-50"
+            >
               <p><b>Name:</b> {item[0]}</p>
               <p><b>Course:</b> {item[1]}</p>
               <p><b>Grade:</b> {item[2]}</p>
@@ -135,18 +180,37 @@ function App() {
         </div>
       </div>
 
-      <div className="rightContainer">
+      {/* Right Section */}
+      <div className="w-80 bg-white shadow-lg rounded-xl p-6 flex flex-col gap-4">
+
         <button
           onClick={connectMetaMask}
-          className='bg-red-200 p-5 rounded m-2'
+          className="bg-purple-500 text-white p-3 rounded hover:bg-purple-600 transition"
         >
-          Connect to MetaMask
+          Connect MetaMask
         </button>
 
-        <input type="number" name="" id="" onChange={(e)=>{getCertificateById(e.target.value)}} />
+        <input
+          type="number"
+          placeholder="Enter Certificate ID"
+          onChange={(e) => getCertificateById(e.target.value)}
+          className="border p-2 rounded"
+        />
+
+        {certificatesById && (
+          <div className="border p-3 rounded bg-gray-50">
+            <p><b>Name:</b> {certificatesById[0]}</p>
+            <p><b>Course:</b> {certificatesById[1]}</p>
+            <p><b>Grade:</b> {certificatesById[2]}</p>
+            <p><b>Date:</b> {certificatesById[3]}</p>
+          </div>
+        )}
+
       </div>
+
     </div>
-  )
+  </div>
+)
 }
 
 export default App
