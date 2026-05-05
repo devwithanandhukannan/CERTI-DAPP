@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+input{
+  margin: 2px;
+  border: 1px solid rgb(202, 200, 200);
+  padding: 4px;
+  border-radius: 5px;
+}

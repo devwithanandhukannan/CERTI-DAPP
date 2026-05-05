@@ -1,0 +1,6 @@
+exit;
+exit();
+exit
+console.log(signer.account.address);
+const [signer] = await hre.viem.getWalletClients();
+const [signer] = await hre.viem.getWalletClients();console.log(signer.account.address);

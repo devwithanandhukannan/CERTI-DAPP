@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_30-b794d5cd3b8c3abc6f2e220237339cc9f9a22adc",
+  "solcVersion": "0.8.30",
+  "solcLongVersion": "0.8.30+commit.73712a01",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.4.2"
+  },
+  "userSourceNameMap": {
+    "contracts/certiApp.sol": "project/contracts/certiApp.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "prague",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/certiApp.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.30;\n\ncontract CertiApp{\n    uint certificate_id = 0;\n    address admin;\n    struct certificate{\n        string name;\n        string course_name;\n        string grade;\n        string date;\n    }\n    mapping(uint=>certificate) public certificates;\n    constructor () {\n        admin = msg.sender;\n    }\n    modifier checkAdmin() {\n        require(msg.sender == admin, \"You are not admin\");\n        _;\n    }\n\n    function setCertificate(string memory _name, string memory _course_name, string memory _grade, string memory _date) public checkAdmin {\n        certificate_id++;\n        certificates[certificate_id] = certificate(_name, _course_name, _grade, _date);\n    }\n\n    function countCertificate() public view returns(uint) {\n        return certificate_id;\n    }\n\n}"
+      }
+    }
+  }
+}
